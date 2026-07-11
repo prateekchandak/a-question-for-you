@@ -252,13 +252,20 @@
     <button class="chip" data-value="Surprise me 😏">😏 Surprise me</button>
   </div>
 
-  <p class="plan-label">✨ And the vibe?</p>
-  <div class="chips" id="vibe-chips">
-    <button class="chip" data-value="Cozy café ☕">☕ Cozy café</button>
+  <p class="plan-label">🍸 What's the scene?</p>
+  <div class="chips" id="scene-chips">
+    <button class="chip" data-value="Club 🪩">🪩 Club</button>
+    <button class="chip" data-value="Bar 🍸">🍸 Bar</button>
+    <button class="chip" data-value="Pub 🍺">🍺 Pub</button>
+    <button class="chip" data-value="Café ☕">☕ Café</button>
     <button class="chip" data-value="Fancy dinner 🍽️">🍽️ Fancy dinner</button>
-    <button class="chip" data-value="Movie 🍿">🍿 Movie</button>
-    <button class="chip" data-value="Long drive 🚗">🚗 Long drive</button>
-    <button class="chip" data-value="Dealer's choice 🎲">🎲 Dealer's choice</button>
+  </div>
+
+  <p class="plan-label">📍 Where to?</p>
+  <input class="note-input" id="place-input" maxlength="80"
+         placeholder="Name a place or an area… anywhere. I'll make it happen.">
+  <div class="chips" style="margin-top: 10px;">
+    <button class="chip" id="upToMeChip">🎩 Surprise me — Prateek picks</button>
   </div>
 
   <p class="plan-label">📝 Any demands?</p>
@@ -419,7 +426,18 @@
     });
   }
   wireChips('time-chips');
-  wireChips('vibe-chips');
+  wireChips('scene-chips');
+
+  // "Where to?" — typed place and the surprise-me chip are either/or
+  var upToMeChip = document.getElementById('upToMeChip');
+  var placeInput = document.getElementById('place-input');
+  upToMeChip.addEventListener('click', function () {
+    upToMeChip.classList.toggle('selected');
+    if (upToMeChip.classList.contains('selected')) placeInput.value = '';
+  });
+  placeInput.addEventListener('input', function () {
+    if (placeInput.value.trim()) upToMeChip.classList.remove('selected');
+  });
 
   function picked(groupId) {
     var sel = document.querySelector('#' + groupId + ' .chip.selected');
@@ -431,7 +449,11 @@
     if (lockedIn) return;
     lockedIn = true;
     var time = picked('time-chips') || 'left it to Prateek 😳';
-    var vibe = picked('vibe-chips') || 'left it to Prateek 😳';
+    var scene = picked('scene-chips') || 'left it to Prateek 😳';
+    var typedPlace = placeInput.value.trim();
+    var place = typedPlace
+      ? typedPlace
+      : (upToMeChip.classList.contains('selected') ? 'Up to you — she wants a surprise 🎩' : 'not specified — your call 😎');
     var note = document.getElementById('note-input').value.trim();
     showScreen('screen-final');
     if (name) {
@@ -441,7 +463,8 @@
     burst(2);
     notify(
       '📋 ' + (name || 'She') + ' locked in tomorrow\'s plan!',
-      'Time: ' + time + '\nVibe: ' + vibe + (note ? '\nHer demands: ' + note : '\nNo demands. Low maintenance. A keeper. 😄'),
+      'Time: ' + time + '\nScene: ' + scene + '\nPlace: ' + place +
+        (note ? '\nHer demands: ' + note : '\nNo demands. Low maintenance. A keeper. 😄'),
       ['clipboard', 'sparkles']
     );
   }
