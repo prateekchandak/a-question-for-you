@@ -245,8 +245,11 @@
 
   <p class="plan-label">🥂 What's the plan?</p>
   <div class="chips" id="plan-chips">
+    <button class="chip" data-value="Lunch (1-ish) 🍝">🍝 Lunch (1-ish)</button>
     <button class="chip" data-value="Bar at 5pm 🍸">🍸 5pm — Bar</button>
+    <button class="chip" data-value="Dinner (8-ish) 🌙">🌙 Dinner (8-ish)</button>
     <button class="chip" data-value="Club at 10pm 🪩">🪩 10pm — Club</button>
+    <button class="chip" data-value="Movie 🍿">🍿 Movie</button>
   </div>
 
   <p class="plan-label">📍 Where to?</p>
@@ -328,10 +331,11 @@
   var attempts = 0;
   var lastDodge = 0;
 
-  var noLabels = ['No', 'No?', 'Are you sure?', 'Really sure??', 'Think again!',
-    'Last chance!', 'You might regret this!', 'Have a heart! 🥺', "Don't be so cold!",
-    'Change of heart?', 'Is that your final answer?', "You're breaking my heart 💔",
-    'okay this is awkward', 'I can do this all day 😌'];
+  var noLabels = ['No', 'No?', 'No… sure?', 'No?? Really??', 'No? Think again!',
+    'No — last chance!', 'No? You might regret this!', 'No?? Have a heart 🥺',
+    "No… don't be so cold!", 'No? Change of heart?', 'No — final answer?',
+    "No?? You're breaking my heart 💔", 'no… this is awkward',
+    'No? I can do this all day 😌'];
 
   var taunts = ['Nice try. 😏', 'The No button has commitment issues.',
     "It's faster than you. Give up.", 'Physics says yes. Destiny says yes.',
