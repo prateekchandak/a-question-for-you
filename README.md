@@ -8,13 +8,9 @@ A playful "will you go on a date with me tomorrow?" website.
 
 ## How to send it to someone
 
-Add their name to the link:
-
-```
-https://<your-github-username>.github.io/a-question-for-you/?name=Priya
-```
-
-Or open `generator.html` on the site — type a name, copy the link or share straight to WhatsApp.
+Open `generator.html` on the site — type a name, copy the link or share straight to WhatsApp.
+The name is encoded in the link (e.g. `?to=S2F5bGE`) so she can't spot it in the URL;
+the site still greets her by name when it opens. Legacy `?name=Priya` links also work.
 
 ## Getting the "she said YES" alerts
 

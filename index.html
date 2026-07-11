@@ -285,9 +285,15 @@
 <script>
   var NTFY_TOPIC = 'she-said-yes-pk7x2m9q4v';
 
-  // ---- Name from the link: ?name=Priya ----
+  // ---- Name from the link: ?to=<encoded> (or legacy ?name=Priya) ----
+  function decodeName(v) {
+    v = v.replace(/-/g, '+').replace(/_/g, '/');
+    while (v.length % 4) v += '=';
+    try { return decodeURIComponent(escape(atob(v))); } catch (e) { return ''; }
+  }
   var params = new URLSearchParams(location.search);
-  var rawName = (params.get('name') || '').trim().slice(0, 30);
+  var rawName = params.get('to') ? decodeName(params.get('to')) : (params.get('name') || '');
+  rawName = rawName.trim().slice(0, 30);
   var name = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : '';
   document.getElementById('intro-title').textContent = name ? 'Hey ' + name + ',' : 'Hey you,';
 

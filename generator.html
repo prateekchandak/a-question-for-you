@@ -90,9 +90,14 @@
   var previewBtn = document.getElementById('previewBtn');
   var base = location.href.replace(/generator\.html.*$/, '');
 
+  // Encode the name so it isn't readable in the link she receives
+  function encodeName(s) {
+    return btoa(unescape(encodeURIComponent(s)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
   function currentLink() {
     var n = input.value.trim();
-    return n ? base + '?name=' + encodeURIComponent(n) : '';
+    return n ? base + '?to=' + encodeName(n) : '';
   }
   function update() {
     var link = currentLink();
