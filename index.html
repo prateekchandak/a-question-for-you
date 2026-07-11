@@ -243,21 +243,10 @@
   <p class="sub">Excellent decision. Now for the logistics — my people will coordinate with your people. 😌</p>
   <div class="ps-note hidden" id="ps-note"></div>
 
-  <p class="plan-label">⏰ When works tomorrow?</p>
-  <div class="chips" id="time-chips">
-    <button class="chip" data-value="Brunch (11-ish) 🥐">🥐 Brunch (11-ish)</button>
-    <button class="chip" data-value="Lunch (1-ish) 🍝">🍝 Lunch (1-ish)</button>
-    <button class="chip" data-value="Coffee (4-ish) ☕">☕ Coffee (4-ish)</button>
-    <button class="chip" data-value="Dinner (8-ish) 🌙">🌙 Dinner (8-ish)</button>
-    <button class="chip" data-value="Surprise me 😏">😏 Surprise me</button>
-  </div>
-
-  <p class="plan-label">🍸 What's the scene?</p>
-  <div class="chips" id="scene-chips">
-    <button class="chip" data-value="Club 🪩">🪩 Club</button>
-    <button class="chip" data-value="Bar 🍸">🍸 Bar</button>
-    <button class="chip" data-value="Café ☕">☕ Café</button>
-    <button class="chip" data-value="Restaurant 🍽️">🍽️ Restaurant</button>
+  <p class="plan-label">🥂 What's the plan?</p>
+  <div class="chips" id="plan-chips">
+    <button class="chip" data-value="Bar at 5pm 🍸">🍸 5pm — Bar</button>
+    <button class="chip" data-value="Club at 10pm 🪩">🪩 10pm — Club</button>
   </div>
 
   <p class="plan-label">📍 Where to?</p>
@@ -424,8 +413,7 @@
       chip.classList.add('selected');
     });
   }
-  wireChips('time-chips');
-  wireChips('scene-chips');
+  wireChips('plan-chips');
 
   // "Where to?" — typed place and the surprise-me chip are either/or
   var upToMeChip = document.getElementById('upToMeChip');
@@ -447,8 +435,7 @@
   function lockItIn() {
     if (lockedIn) return;
     lockedIn = true;
-    var time = picked('time-chips') || 'left it to Prateek 😳';
-    var scene = picked('scene-chips') || 'left it to Prateek 😳';
+    var plan = picked('plan-chips') || 'left it to Prateek 😳';
     var typedPlace = placeInput.value.trim();
     var place = typedPlace
       ? typedPlace
@@ -462,7 +449,7 @@
     burst(2);
     notify(
       '📋 ' + (name || 'She') + ' locked in tomorrow\'s plan!',
-      'Time: ' + time + '\nScene: ' + scene + '\nPlace: ' + place +
+      'Plan: ' + plan + '\nPlace: ' + place +
         (note ? '\nHer demands: ' + note : '\nNo demands. Low maintenance. A keeper. 😄'),
       ['clipboard', 'sparkles']
     );
