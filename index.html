@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A question for you 💌</title>
+<meta property="og:title" content="I have a question for you 💌">
+<meta property="og:description" content="It's a yes-or-no thing. Choose wisely 😏">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+  }
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 28px;
+    padding: 48px 32px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+  }
+  .big-emoji {
+    font-size: 72px;
+    display: inline-block;
+    animation: bounce 1.2s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(26px, 6vw, 38px);
+    color: #6a2c91;
+    margin: 18px 0 10px;
+    line-height: 1.3;
+  }
+  p.sub {
+    color: #7a6b8a;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .taunt {
+    min-height: 24px;
+    color: #c2185b;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 22px;
+  }
+  button {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 38px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    box-shadow: 0 8px 24px rgba(196, 69, 105, 0.45);
+    transition: transform 0.25s ease;
+    animation: pulse 1.6s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(196, 69, 105, 0.45); }
+    50% { box-shadow: 0 8px 38px rgba(196, 69, 105, 0.75); }
+  }
+  .btn-no {
+    background: #e8e2ee;
+    color: #6b5b7a;
+    transition: left 0.3s ease, top 0.3s ease, transform 0.3s ease;
+    z-index: 5;
+  }
+  .btn-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hidden { display: none !important; }
+  .success-note {
+    background: #fdf1f6;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 22px;
+    color: #a04668;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="screen-intro">
+  <span class="big-emoji">💌</span>
+  <h1 id="intro-title">Hey you,</h1>
+  <p class="sub">I've been meaning to ask you something… and it couldn't wait any longer.</p>
+  <button class="btn-primary" onclick="showQuestion()">Ooh, tell me 👀</button>
+</div>
+
+<div class="card hidden" id="screen-question">
+  <span class="big-emoji">🌹</span>
+  <h1>Will you go on a date with me tomorrow?</h1>
+  <p class="sub">(I promise I'm even more charming in person)</p>
+  <div class="btn-row">
+    <button class="btn-primary" id="yesBtn" onclick="sayYes()">Yes! 💖</button>
+    <button class="btn-no" id="noBtn">No</button>
+  </div>
+  <p class="taunt" id="taunt"></p>
+</div>
+
+<div class="card hidden" id="screen-success">
+  <span class="big-emoji">🎉</span>
+  <h1 id="success-title">It's a date!</h1>
+  <p class="sub">Tomorrow. You + me. I'll handle the plan — you just bring that smile. 😎</p>
+  <div class="success-note" id="success-note">
+    P.S. The No button apologizes for running away. It just knew something you didn't. ❤️
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  // ---- Name from the link: ?name=Priya ----
+  var params = new URLSearchParams(location.search);
+  var rawName = (params.get('name') || '').trim().slice(0, 30);
+  var name = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : '';
+  document.getElementById('intro-title').textContent = name ? 'Hey ' + name + ',' : 'Hey you,';
+
+  function showScreen(id) {
+    ['screen-intro', 'screen-question', 'screen-success'].forEach(function (s) {
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+  }
+  function showQuestion() { showScreen('screen-question'); }
+
+  // ---- Floating hearts background ----
+  var heartEmojis = ['💖', '💘', '🌹', '✨', '🥰', '💕'];
+  setInterval(function () {
+    var h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (16 + Math.random() * 22) + 'px';
+    h.style.animationDuration = (5 + Math.random() * 6) + 's';
+    document.body.appendChild(h);
+    setTimeout(function () { h.remove(); }, 12000);
+  }, 700);
+
+  // ---- The runaway No button ----
+  var noBtn = document.getElementById('noBtn');
+  var yesBtn = document.getElementById('yesBtn');
+  var tauntEl = document.getElementById('taunt');
+  var attempts = 0;
+
+  var noLabels = ['No', 'No?', 'Are you sure?', 'Really sure??', 'Think again!',
+    'Last chance!', 'You might regret this!', 'Have a heart! 🥺', "Don't be so cold!",
+    'Change of heart?', 'Is that your final answer?', "You're breaking my heart 💔",
+    'okay this is awkward', 'I can do this all day 😌'];
+
+  var taunts = ['Nice try. 😏', 'The No button has commitment issues.',
+    "It's faster than you. Give up.", 'Physics says yes. Destiny says yes.',
+    'Okay now you\'re just playing hard to get.',
+    'The universe keeps rejecting your rejection.',
+    'Fun fact: 100% of people who clicked Yes had an amazing time.',
+    'That Yes button is looking bigger and bigger… 👀',
+    'Even the button knows you want to say yes.',
+    'Resistance is adorable. And futile.'];
+
+  function dodge(e) {
+    if (e && e.cancelable) e.preventDefault();
+    attempts++;
+    var pad = 16;
+    var w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    var x = pad + Math.random() * Math.max(1, window.innerWidth - w - pad * 2);
+    var y = pad + Math.random() * Math.max(1, window.innerHeight - h - pad * 2);
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    noBtn.style.transform = 'rotate(' + (Math.random() * 30 - 15) + 'deg)';
+    noBtn.textContent = noLabels[Math.min(attempts, noLabels.length - 1)];
+    tauntEl.textContent = taunts[(attempts - 1) % taunts.length];
+    var scale = Math.min(1 + attempts * 0.07, 1.7);
+    yesBtn.style.transform = 'scale(' + scale + ')';
+  }
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('touchstart', dodge, { passive: false });
+  noBtn.addEventListener('click', dodge); // safety net
+
+  // ---- She said YES ----
+  var answered = false;
+  function sayYes() {
+    if (answered) return;
+    answered = true;
+    noBtn.remove();
+    showScreen('screen-success');
+    if (name) {
+      document.getElementById('success-title').textContent = "It's a date, " + name + '!';
+    }
+    if (attempts > 0) {
+      document.getElementById('success-note').textContent =
+        'P.S. You tried to say no ' + attempts + (attempts === 1 ? ' time' : ' times') +
+        '. Noted. 📝😂 The No button forgives you — it knew something you didn\'t. ❤️';
+    }
+    // Confetti celebration
+    if (typeof confetti === 'function') {
+      var bursts = 0;
+      var timer = setInterval(function () {
+        confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
+        confetti({ particleCount: 40, spread: 120, angle: 60, origin: { x: 0 } });
+        confetti({ particleCount: 40, spread: 120, angle: 120, origin: { x: 1 } });
+        if (++bursts >= 4) clearInterval(timer);
+      }, 800);
+    }
+    // Tell him the good news 💘 (push notification via ntfy.sh)
+    fetch('https://ntfy.sh', {
+      method: 'POST',
+      body: JSON.stringify({
+        topic: 'she-said-yes-pk7x2m9q4v',
+        title: '💘 ' + (name || 'Someone') + ' said YES to the date!',
+        message: (name || 'Someone') + ' accepted! 🎉 She tried to say no ' + attempts +
+          (attempts === 1 ? ' time' : ' times') + ' before giving in. Answered at ' +
+          new Date().toLocaleString() + '.',
+        tags: ['tada', 'heart_eyes'],
+        priority: 5
+      })
+    }).catch(function () { /* the yes still counts even if the alert fails */ });
+  }
+</script>
+</body>
+</html>

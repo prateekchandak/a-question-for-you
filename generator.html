@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Maker 💘 (for your eyes only)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💘</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #232946 0%, #5f4b8b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  }
+  h1 { color: #5f4b8b; font-size: 26px; margin-bottom: 6px; }
+  p.hint { color: #8a819c; font-weight: 600; font-size: 14px; margin-bottom: 24px; }
+  input {
+    width: 100%;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border: 2px solid #d9d2ea;
+    border-radius: 14px;
+    outline: none;
+  }
+  input:focus { border-color: #5f4b8b; }
+  .link-box {
+    margin-top: 20px;
+    background: #f4f1fa;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #5f4b8b;
+    word-break: break-all;
+    min-height: 48px;
+  }
+  .btn-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  button, a.btn {
+    flex: 1;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .copy { background: #5f4b8b; color: white; }
+  .wa { background: #25d366; color: white; }
+  .preview { background: #ffe3ef; color: #c2185b; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Link Maker 💘</h1>
+  <p class="hint">Type a name, get a personalized link. Don't send anyone THIS page — send them the link below. 😉</p>
+  <input id="nameInput" type="text" placeholder="Her name… e.g. Priya" autofocus>
+  <div class="link-box" id="linkBox">Your personalized link will appear here…</div>
+  <div class="btn-row">
+    <button class="copy" id="copyBtn">📋 Copy link</button>
+    <a class="btn wa" id="waBtn" target="_blank">💬 WhatsApp</a>
+    <a class="btn preview" id="previewBtn" target="_blank">👀 Preview</a>
+  </div>
+</div>
+<script>
+  var input = document.getElementById('nameInput');
+  var linkBox = document.getElementById('linkBox');
+  var copyBtn = document.getElementById('copyBtn');
+  var waBtn = document.getElementById('waBtn');
+  var previewBtn = document.getElementById('previewBtn');
+  var base = location.href.replace(/generator\.html.*$/, '');
+
+  function currentLink() {
+    var n = input.value.trim();
+    return n ? base + '?name=' + encodeURIComponent(n) : '';
+  }
+  function update() {
+    var link = currentLink();
+    linkBox.textContent = link || 'Your personalized link will appear here…';
+    waBtn.href = link
+      ? 'https://wa.me/?text=' + encodeURIComponent('I made something for you 💌 ' + link)
+      : '#';
+    previewBtn.href = link || '#';
+  }
+  input.addEventListener('input', update);
+  copyBtn.addEventListener('click', function () {
+    var link = currentLink();
+    if (!link) return;
+    navigator.clipboard.writeText(link).then(function () {
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(function () { copyBtn.textContent = '📋 Copy link'; }, 1500);
+    });
+  });
+  update();
+</script>
+</body>
+</html>
