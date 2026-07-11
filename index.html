@@ -13,15 +13,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; overflow: hidden; }
+  html { height: 100%; }
   body {
     font-family: 'Quicksand', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100%;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #764ba2);
+    background-size: 300% 300%;
+    animation: drift 14s ease infinite;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    position: relative;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+  @keyframes drift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
   .heart {
     position: fixed;
@@ -37,16 +44,21 @@
   .card {
     background: rgba(255, 255, 255, 0.95);
     border-radius: 28px;
-    padding: 48px 32px;
-    max-width: 480px;
+    padding: 44px 30px;
+    max-width: 500px;
     width: 100%;
     text-align: center;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
     position: relative;
     z-index: 2;
   }
+  .card.pop { animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes pop {
+    from { transform: scale(0.85) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
   .big-emoji {
-    font-size: 72px;
+    font-size: 68px;
     display: inline-block;
     animation: bounce 1.2s ease infinite;
   }
@@ -56,16 +68,23 @@
   }
   h1 {
     font-family: 'Pacifico', cursive;
-    font-size: clamp(26px, 6vw, 38px);
+    font-size: clamp(26px, 6vw, 36px);
     color: #6a2c91;
-    margin: 18px 0 10px;
-    line-height: 1.3;
+    margin: 16px 0 10px;
+    line-height: 1.35;
   }
   p.sub {
     color: #7a6b8a;
     font-size: 17px;
     font-weight: 600;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .signature {
+    font-family: 'Pacifico', cursive;
+    color: #c44569;
+    font-size: 19px;
+    margin: -12px 0 24px;
   }
   .taunt {
     min-height: 24px;
@@ -80,7 +99,7 @@
     font-size: 18px;
     border: none;
     border-radius: 50px;
-    padding: 16px 38px;
+    padding: 15px 36px;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -110,24 +129,100 @@
     flex-wrap: wrap;
   }
   .hidden { display: none !important; }
-  .success-note {
+  .ps-note {
     background: #fdf1f6;
     border-radius: 16px;
-    padding: 16px;
-    margin-top: 22px;
+    padding: 14px 16px;
+    margin: 20px 0 6px;
     color: #a04668;
     font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  /* ---- planning form ---- */
+  .plan-label {
+    color: #6a2c91;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 22px 0 10px;
+    text-align: left;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .chip {
+    background: #f1ecf8;
+    color: #5d4a75;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    animation: none;
+  }
+  .chip.selected {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    box-shadow: 0 4px 14px rgba(196, 69, 105, 0.4);
+  }
+  .note-input {
+    width: 100%;
+    font-family: 'Quicksand', sans-serif;
     font-size: 15px;
+    font-weight: 600;
+    color: #5d4a75;
+    padding: 13px 16px;
+    border: 2px solid #e4dcf0;
+    border-radius: 14px;
+    outline: none;
+    background: #faf8fd;
+  }
+  .note-input:focus { border-color: #c44569; }
+  .lock-btn { margin-top: 26px; width: 100%; }
+  /* ---- final screen ---- */
+  .contact-box {
+    background: linear-gradient(135deg, #fdf1f6, #f3ecfd);
+    border-radius: 20px;
+    padding: 22px 18px;
+    margin-top: 24px;
+  }
+  .contact-box p {
+    color: #7a5a90;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .phone-btn {
+    display: block;
+    text-decoration: none;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    font-weight: 700;
+    font-size: 19px;
+    border-radius: 50px;
+    padding: 16px 20px;
+    margin: 16px 0 12px;
+    box-shadow: 0 8px 24px rgba(196, 69, 105, 0.45);
+  }
+  .small-print {
+    color: #a893bb;
+    font-weight: 600;
+    font-size: 12.5px;
+    margin-top: 18px;
     line-height: 1.5;
   }
 </style>
 </head>
 <body>
 
-<div class="card" id="screen-intro">
+<div class="card pop" id="screen-intro">
   <span class="big-emoji">💌</span>
   <h1 id="intro-title">Hey you,</h1>
   <p class="sub">I've been meaning to ask you something… and it couldn't wait any longer.</p>
+  <p class="signature">— Prateek</p>
   <button class="btn-primary" onclick="showQuestion()">Ooh, tell me 👀</button>
 </div>
 
@@ -145,14 +240,53 @@
 <div class="card hidden" id="screen-success">
   <span class="big-emoji">🎉</span>
   <h1 id="success-title">It's a date!</h1>
-  <p class="sub">Tomorrow. You + me. I'll handle the plan — you just bring that smile. 😎</p>
-  <div class="success-note" id="success-note">
-    P.S. The No button apologizes for running away. It just knew something you didn't. ❤️
+  <p class="sub">Excellent decision. Now for the logistics — my people will coordinate with your people. 😌</p>
+  <div class="ps-note hidden" id="ps-note"></div>
+
+  <p class="plan-label">⏰ When works tomorrow?</p>
+  <div class="chips" id="time-chips">
+    <button class="chip" data-value="Brunch (11-ish) 🥐">🥐 Brunch (11-ish)</button>
+    <button class="chip" data-value="Lunch (1-ish) 🍝">🍝 Lunch (1-ish)</button>
+    <button class="chip" data-value="Coffee (4-ish) ☕">☕ Coffee (4-ish)</button>
+    <button class="chip" data-value="Dinner (8-ish) 🌙">🌙 Dinner (8-ish)</button>
+    <button class="chip" data-value="Surprise me 😏">😏 Surprise me</button>
   </div>
+
+  <p class="plan-label">✨ And the vibe?</p>
+  <div class="chips" id="vibe-chips">
+    <button class="chip" data-value="Cozy café ☕">☕ Cozy café</button>
+    <button class="chip" data-value="Fancy dinner 🍽️">🍽️ Fancy dinner</button>
+    <button class="chip" data-value="Movie 🍿">🍿 Movie</button>
+    <button class="chip" data-value="Long drive 🚗">🚗 Long drive</button>
+    <button class="chip" data-value="Dealer's choice 🎲">🎲 Dealer's choice</button>
+  </div>
+
+  <p class="plan-label">📝 Any demands?</p>
+  <input class="note-input" id="note-input" maxlength="140"
+         placeholder="Dietary needs, dress code opinions, playlist requests…">
+
+  <button class="btn-primary lock-btn" id="lockBtn" onclick="lockItIn()">Lock it in 💘</button>
+</div>
+
+<div class="card hidden" id="screen-final">
+  <span class="big-emoji">🔒</span>
+  <h1 id="final-title">Locked in.</h1>
+  <p class="sub" id="final-sub">Tomorrow. It's officially happening.</p>
+  <div class="contact-box">
+    <p>Outfit crisis? Running late? Sudden urge to hear my voice? The management is reachable 24/7:</p>
+    <a class="phone-btn" href="tel:5512207292">📞 Prateek · 5512207292</a>
+    <p>Save it as <em>"Prateek — Tomorrow's Highlight"</em> 😏</p>
+  </div>
+  <p class="small-print">
+    Cancellation policy: this establishment does not recognize cancellations.
+    Rescheduling negotiable over ice cream. 🍦
+  </p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
+  var NTFY_TOPIC = 'she-said-yes-pk7x2m9q4v';
+
   // ---- Name from the link: ?name=Priya ----
   var params = new URLSearchParams(location.search);
   var rawName = (params.get('name') || '').trim().slice(0, 30);
@@ -160,11 +294,24 @@
   document.getElementById('intro-title').textContent = name ? 'Hey ' + name + ',' : 'Hey you,';
 
   function showScreen(id) {
-    ['screen-intro', 'screen-question', 'screen-success'].forEach(function (s) {
-      document.getElementById(s).classList.toggle('hidden', s !== id);
+    ['screen-intro', 'screen-question', 'screen-success', 'screen-final'].forEach(function (s) {
+      var el = document.getElementById(s);
+      el.classList.toggle('hidden', s !== id);
+      if (s === id) {
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+      }
     });
   }
   function showQuestion() { showScreen('screen-question'); }
+
+  function notify(title, message, tags) {
+    fetch('https://ntfy.sh', {
+      method: 'POST',
+      body: JSON.stringify({ topic: NTFY_TOPIC, title: title, message: message, tags: tags, priority: 5 })
+    }).catch(function () { /* her answer still counts even if the alert fails */ });
+  }
 
   // ---- Floating hearts background ----
   var heartEmojis = ['💖', '💘', '🌹', '✨', '🥰', '💕'];
@@ -184,6 +331,7 @@
   var yesBtn = document.getElementById('yesBtn');
   var tauntEl = document.getElementById('taunt');
   var attempts = 0;
+  var lastDodge = 0;
 
   var noLabels = ['No', 'No?', 'Are you sure?', 'Really sure??', 'Think again!',
     'Last chance!', 'You might regret this!', 'Have a heart! 🥺', "Don't be so cold!",
@@ -202,6 +350,7 @@
   function dodge(e) {
     if (e && e.cancelable) e.preventDefault();
     attempts++;
+    lastDodge = Date.now();
     var pad = 16;
     var w = noBtn.offsetWidth, h = noBtn.offsetHeight;
     var x = pad + Math.random() * Math.max(1, window.innerWidth - w - pad * 2);
@@ -219,9 +368,12 @@
   noBtn.addEventListener('touchstart', dodge, { passive: false });
   noBtn.addEventListener('click', dodge); // safety net
 
-  // ---- She said YES ----
+  // ---- She said YES (deliberately!) ----
   var answered = false;
   function sayYes() {
+    // Grace period: right after the No button flees, Yes slides into its old
+    // spot — a click meant for No must not count as a Yes.
+    if (Date.now() - lastDodge < 700) return;
     if (answered) return;
     answered = true;
     noBtn.remove();
@@ -230,33 +382,68 @@
       document.getElementById('success-title').textContent = "It's a date, " + name + '!';
     }
     if (attempts > 0) {
-      document.getElementById('success-note').textContent =
-        'P.S. You tried to say no ' + attempts + (attempts === 1 ? ' time' : ' times') +
+      var ps = document.getElementById('ps-note');
+      ps.classList.remove('hidden');
+      ps.textContent = 'P.S. You tried to say no ' + attempts + (attempts === 1 ? ' time' : ' times') +
         '. Noted. 📝😂 The No button forgives you — it knew something you didn\'t. ❤️';
     }
-    // Confetti celebration
-    if (typeof confetti === 'function') {
-      var bursts = 0;
-      var timer = setInterval(function () {
-        confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
-        confetti({ particleCount: 40, spread: 120, angle: 60, origin: { x: 0 } });
-        confetti({ particleCount: 40, spread: 120, angle: 120, origin: { x: 1 } });
-        if (++bursts >= 4) clearInterval(timer);
-      }, 800);
+    burst(4);
+    notify(
+      '💘 ' + (name || 'Someone') + ' said YES to the date!',
+      (name || 'Someone') + ' accepted! 🎉 She tried to say no ' + attempts +
+        (attempts === 1 ? ' time' : ' times') + ' before giving in. Answered at ' +
+        new Date().toLocaleString() + '. Waiting for her time & vibe picks…',
+      ['tada', 'heart_eyes']
+    );
+  }
+
+  function burst(times) {
+    if (typeof confetti !== 'function') return;
+    var n = 0;
+    var timer = setInterval(function () {
+      confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
+      confetti({ particleCount: 40, spread: 120, angle: 60, origin: { x: 0 } });
+      confetti({ particleCount: 40, spread: 120, angle: 120, origin: { x: 1 } });
+      if (++n >= times) clearInterval(timer);
+    }, 800);
+  }
+
+  // ---- Time & vibe picker ----
+  function wireChips(groupId) {
+    var group = document.getElementById(groupId);
+    group.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      group.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('selected'); });
+      chip.classList.add('selected');
+    });
+  }
+  wireChips('time-chips');
+  wireChips('vibe-chips');
+
+  function picked(groupId) {
+    var sel = document.querySelector('#' + groupId + ' .chip.selected');
+    return sel ? sel.getAttribute('data-value') : '';
+  }
+
+  var lockedIn = false;
+  function lockItIn() {
+    if (lockedIn) return;
+    lockedIn = true;
+    var time = picked('time-chips') || 'left it to Prateek 😳';
+    var vibe = picked('vibe-chips') || 'left it to Prateek 😳';
+    var note = document.getElementById('note-input').value.trim();
+    showScreen('screen-final');
+    if (name) {
+      document.getElementById('final-sub').textContent =
+        'Tomorrow, ' + name + '. It\'s officially happening.';
     }
-    // Tell him the good news 💘 (push notification via ntfy.sh)
-    fetch('https://ntfy.sh', {
-      method: 'POST',
-      body: JSON.stringify({
-        topic: 'she-said-yes-pk7x2m9q4v',
-        title: '💘 ' + (name || 'Someone') + ' said YES to the date!',
-        message: (name || 'Someone') + ' accepted! 🎉 She tried to say no ' + attempts +
-          (attempts === 1 ? ' time' : ' times') + ' before giving in. Answered at ' +
-          new Date().toLocaleString() + '.',
-        tags: ['tada', 'heart_eyes'],
-        priority: 5
-      })
-    }).catch(function () { /* the yes still counts even if the alert fails */ });
+    burst(2);
+    notify(
+      '📋 ' + (name || 'She') + ' locked in tomorrow\'s plan!',
+      'Time: ' + time + '\nVibe: ' + vibe + (note ? '\nHer demands: ' + note : '\nNo demands. Low maintenance. A keeper. 😄'),
+      ['clipboard', 'sparkles']
+    );
   }
 </script>
 </body>
